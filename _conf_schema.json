@@ -7,11 +7,13 @@
       "sessdata": {
         "default": "",
         "type": "string",
+        "secret": true,
         "description": "sessdata"
       },
       "bili_jct": {
         "default": "",
         "type": "string",
+        "secret": true,
         "description": "bili_jct"
       }
     }
@@ -33,17 +35,5 @@
     "hint": "开启后每次调用 bili_caption 都会发送txt文件",
     "type": "bool",
     "default": false
-  },
-  "cache_ttl_seconds": {
-    "description": "字幕缓存有效期（秒），0表示关闭缓存",
-    "hint": "同一视频在有效期内重复读取直接命中缓存",
-    "type": "int",
-    "default": 3600
-  },
-  "cache_max_entries": {
-    "description": "字幕缓存最大条数",
-    "hint": "超出时淘汰最久未使用的条目",
-    "type": "int",
-    "default": 64
   }
 }

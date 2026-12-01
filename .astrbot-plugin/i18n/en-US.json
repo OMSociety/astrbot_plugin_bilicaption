@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "display_name": "Bilibili Subtitle Reader",
+    "display_name": "Bilibili Subtitle Extractor",
     "desc": "Tools bili_view and bili_caption read Bilibili video subtitles from a BV ID, av number, video link or short link, so the bot can understand the video or fetch the raw subtitle text"
   },
   "config": {
@@ -25,14 +25,6 @@
     "auto_send_txt": {
       "description": "Whether bili_caption automatically saves subtitles as a txt file and sends it to the chat",
       "hint": "When enabled, every bili_caption call sends a txt file"
-    },
-    "cache_ttl_seconds": {
-      "description": "Subtitle cache TTL (seconds). 0 disables the cache",
-      "hint": "Repeated reads of the same video within the TTL hit the cache"
-    },
-    "cache_max_entries": {
-      "description": "Maximum number of cached subtitles",
-      "hint": "The least recently used entry is evicted when exceeded"
     }
   }
 }

@@ -10,6 +10,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-02
+
+### 变更
+
+- 框架基线抬到 AstrBot 4.30.0：`metadata.yaml` 新增 `astrbot_version: ">=4.30.0"`、`category: media` 与 `short_desc`。
+- 插件导入改用 `astrbot.api` 公开面：`FunctionTool` 取自 `astrbot.api`，`ContextWrapper` / `AstrAgentContext` 取自 `astrbot.api.agents`，`File` / `Plain` 取自 `astrbot.api.message_components`。
+- 插件显示名改为「B站字幕提取」。
+- `bili_caption` 返回给模型的字幕正文超过 20000 字符时截断并标注总长，避免长字幕挤爆上下文；落盘的 txt 文件仍是完整字幕。
+- 字幕缓存参数改为内置常量：有效期 3600 秒、最多 64 条，超出时淘汰最久未使用的条目；配置面板不再暴露 `cache_ttl_seconds` 与 `cache_max_entries`，已有配置文件里的这两项被忽略。
+- WebUI 配置中将 `bilibili_cookie.sessdata` 与 `bilibili_cookie.bili_jct` 标记为密钥。
+
+### Changed
+
+- Framework baseline raised to AstrBot 4.30.0: `metadata.yaml` gains `astrbot_version: ">=4.30.0"`, `category: media`, and `short_desc`.
+- Plugin imports now use the public `astrbot.api` surface: `FunctionTool` from `astrbot.api`, `ContextWrapper` / `AstrAgentContext` from `astrbot.api.agents`, and `File` / `Plain` from `astrbot.api.message_components`.
+- Plugin display name is now "Bilibili Subtitle Extractor".
+- `bili_caption` truncates the subtitle body returned to the model at 20000 characters and reports the total length, so a long subtitle cannot flood the context; the txt file still holds the complete subtitles.
+- Subtitle cache parameters are now built-in constants: 3600-second TTL and at most 64 entries, evicting the least recently used one; `cache_ttl_seconds` and `cache_max_entries` are no longer part of the config panel, and both keys are ignored in existing config files.
+- Options `bilibili_cookie.sessdata` and `bilibili_cookie.bili_jct` are marked as secrets in the WebUI.
+
 ## [1.2.0] - 2026-11-24
 
 ### 新增

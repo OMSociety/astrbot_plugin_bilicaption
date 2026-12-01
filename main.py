@@ -2,14 +2,11 @@ import os
 import tempfile
 
 import aiofiles
-from astrbot.api import AstrBotConfig, logger
+from astrbot.api import AstrBotConfig, FunctionTool, logger
+from astrbot.api.agents import AstrAgentContext, ContextWrapper
 from astrbot.api.event import MessageChain
+from astrbot.api.message_components import File as FileComponent, Plain
 from astrbot.api.star import Context, Star
-from astrbot.core.agent.run_context import ContextWrapper
-from astrbot.core.agent.tool import FunctionTool
-from astrbot.core.astr_agent_context import AstrAgentContext
-from astrbot.core.message.components import File as FileComponent
-from astrbot.core.message.components import Plain
 from bilibili_api import Credential
 from pydantic import ConfigDict, Field
 from pydantic.dataclasses import dataclass
@@ -31,6 +28,10 @@ _PAGE_PARAM = {
     "description": "分 P 号，从 1 开始计数；仅当用户明确提到分 P 时才传。",
 }
 
+# 字幕正文进入模型上下文的硬上限：整篇长字幕一次性灌进上下文会挤爆 token。
+# 只裁剪返回给模型的正文，落盘的 txt 文件仍是完整字幕。
+_CAPTION_MAX_CHARS = 20000
+
 
 @dataclass(config=ConfigDict(arbitrary_types_allowed=True))
 class _BiliToolBase(FunctionTool[AstrAgentContext]):
@@ -42,7 +43,7 @@ class _BiliToolBase(FunctionTool[AstrAgentContext]):
 
     credential: Credential | None = None
     language: str = "zh"
-    cache: SubtitleCache = Field(default_factory=lambda: SubtitleCache(0, 0))
+    cache: SubtitleCache = Field(default_factory=SubtitleCache)
 
     @staticmethod
     def _int_arg(kwargs: dict, key: str) -> int | None:
@@ -100,7 +101,7 @@ class BiliViewTool(_BiliToolBase):
 class BiliCaptionTool(_BiliToolBase):
     name: str = "bili_caption"
     description: str = (
-        "获取哔哩哔哩视频的字幕原文（不限长度）。"
+        "获取哔哩哔哩视频的字幕原文。"
         "当用户要字幕文本或字幕文件时使用；"
         "如果用户想让你理解、总结、评价或回答视频内容，请改用 bili_view。"
     )
@@ -160,7 +161,13 @@ class BiliCaptionTool(_BiliToolBase):
             return str(e)
         if self.auto_send_txt:
             await self._send_txt_file(context, result.title, result.text)
-        return f"[字幕] {result.title}\n\n{result.text}"
+        text = result.text
+        if len(text) > _CAPTION_MAX_CHARS:
+            text = (
+                f"{text[:_CAPTION_MAX_CHARS]}\n\n"
+                f"（字幕共 {len(result.text)} 字符，已截断）"
+            )
+        return f"[字幕] {result.title}\n\n{text}"
 
 
 class BiliCaption(Star):
@@ -177,9 +184,7 @@ class BiliCaption(Star):
 
         language = str(config.get("subtitle_language", "zh") or "zh")
         # 两个工具共用同一份缓存
-        cache = SubtitleCache(
-            config.get("cache_ttl_seconds", 3600), config.get("cache_max_entries", 64)
-        )
+        cache = SubtitleCache()
         self.context.add_llm_tools(
             BiliViewTool(
                 credential=credential,

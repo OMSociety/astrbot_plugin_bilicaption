@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "display_name": "B站视频字幕解读",
+    "display_name": "B站字幕提取",
     "desc": "提供 bili_view 与 bili_caption 工具：按 BV 号、av 号、视频链接或短链读取 B 站视频字幕，供 bot 理解视频内容或获取字幕原文"
   },
   "config": {
@@ -25,14 +25,6 @@
     "auto_send_txt": {
       "description": "bili_caption 是否自动将字幕保存为txt文件并发送到聊天中",
       "hint": "开启后每次调用 bili_caption 都会发送txt文件"
-    },
-    "cache_ttl_seconds": {
-      "description": "字幕缓存有效期（秒），0表示关闭缓存",
-      "hint": "同一视频在有效期内重复读取直接命中缓存"
-    },
-    "cache_max_entries": {
-      "description": "字幕缓存最大条数",
-      "hint": "超出时淘汰最久未使用的条目"
     }
   }
 }

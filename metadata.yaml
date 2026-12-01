@@ -1,11 +1,15 @@
 name: bilicaption
-display_name: B站视频字幕解读
+display_name: B站字幕提取
 desc: 提供 bili_view 与 bili_caption 工具：按 BV 号、av 号、视频链接或短链读取 B 站视频字幕，供 bot 理解视频内容或获取字幕原文
-version: 1.2.0
+short_desc: 读取 B 站视频字幕，供 bot 理解视频或提取字幕原文
+version: 1.3.0
 author: OMSociety
 repo: https://github.com/OMSociety/astrbot_plugin_bilicaption
+category: media
+astrbot_version: ">=4.30.0"
+links:
+  issues: https://github.com/OMSociety/astrbot_plugin_bilicaption/issues
 tags:
   - bilibili
   - 字幕
   - 提取
-

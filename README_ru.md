@@ -2,31 +2,23 @@
 
 <div align="center">
 
-<h1><img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_bilicaption/main/logo.png" width="192" alt="BiliCaption Logo"><br>BiliCaption Чтение субтитров bilibili</h1>
+<h1><img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_bilicaption/main/logo.png" width="192" alt="BiliCaption Logo"><br>BiliCaption Извлечение субтитров Bilibili</h1>
 
-**Помощник по чтению субтитров видео bilibili** —— понимание и краткий пересказ видео · исходный текст субтитров · разные форматы ссылок · постраничное чтение длинных субтитров · кэш результатов
+**Помощник по извлечению субтитров Bilibili** —— понимание и краткий пересказ видео · исходный текст субтитров · разные форматы ссылок · постраничное чтение длинных субтитров
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_bilicaption?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_bilicaption)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues)
 
+[Быстрый старт](#быстрый-старт) • [Настройки](#настройки) • [Инструменты, вызываемые LLM](#инструменты-вызываемые-llm) • [Список изменений](CHANGELOG.md)
+
 </div>
 
-> Проект написан с помощью ИИ · Исходный код основан на [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread)
+> Исходный код основан на [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread)
 
 ---
-
-## Возможности
-
-| Возможность | Описание |
-|---|---|
-| **Понимание видео: `bili_view`** | Читает субтитры, чтобы бот понял, пересказал или оценил видео; по умолчанию 20000 символов за вызов, у длинных субтитров сохраняются начало и конец, остальное читается через `offset` |
-| **Исходные субтитры: `bili_caption`** | Возвращает полные субтитры без ограничения длины; может сохранить их в txt-файл и отправить в чат |
-| **Разные форматы ссылок** | BV-код / номер av / полная ссылка / короткие ссылки b23.tv и bili2233.cn / целый текст «поделиться»; `?p=N` выбирает часть автоматически |
-| **Кэш результатов** | Общий для обоих инструментов, по умолчанию 1 час и 64 записи; постраничное чтение не повторяет запросы |
-| **Понятные причины ошибок** | Видео не найдено, нет субтитров, вход устарел, ограничение платформы, тайм-аут сети — каждый случай с отдельным сообщением |
 
 ## Какой инструмент
 
@@ -35,27 +27,73 @@
 | Понять, пересказать или оценить видео, ответить на вопрос о его содержании | `bili_view` |
 | Сам текст субтитров или txt-файл с ними | `bili_caption` |
 
+Доступны ли субтитры, зависит от того, есть ли они у видео, и от прав аккаунта.
+
 ---
 
 ## Быстрый старт
 
-1. Установка: WebUI AstrBot → Магазин плагинов → поиск `bilicaption`. Зависимости (bilibili-api-python 17.x / aiohttp / aiofiles) ставятся из `requirements.txt` автоматически.
-2. Cookie (обязательно): API субтитров Bilibili требует вход в аккаунт. В группе `bilibili_cookie` укажите `sessdata` (войдите на [bilibili.com](https://www.bilibili.com) → F12 → Application → Cookies → скопируйте значение `SESSDATA`), при желании также `bili_jct`.
-3. Перезагрузите плагин в WebUI и отправьте в чат ссылку Bilibili.
+### Шаг 1: Установка
+
+Требуется AstrBot 4.30.0 или новее.
+
+WebUI AstrBot → Магазин плагинов → поиск `bilicaption`
+
+> **Примечание**: зависимости (bilibili-api-python 17.x / aiohttp / aiofiles) плагин ставит из `requirements.txt` автоматически, вручную ничего устанавливать не нужно.
+
+### Шаг 2: Настройка Cookie Bilibili (обязательно)
+
+> **Примечание**: API субтитров Bilibili требует вход в аккаунт — **без Cookie субтитров не будет** (ИИ-субтитры скрыты от анонимных пользователей). Настройте его до первого использования. Если инструмент сообщает об ошибке авторизации, скопируйте Cookie заново, сохраните настройки и перезагрузите плагин.
+
+Заполните группу `bilibili_cookie` в настройках плагина:
+
+| Поле | Где взять |
+|:----|:----|
+| `sessdata` | Войдите на [bilibili.com](https://www.bilibili.com) → F12 → Application → Cookies → скопируйте значение `SESSDATA` |
+| `bili_jct` | Там же скопируйте значение `bili_jct` (необязательно) |
+
+### Шаг 3: Перезагрузка
+
+Перезагрузите плагин в WebUI (или перезапустите AstrBot), затем отправьте ссылку Bilibili в чат для проверки.
+
+---
 
 ## Настройки
 
 | Параметр | Тип | По умолчанию | Описание |
 |:------|:-----|:-------|:-----|
-| `bilibili_cookie.sessdata` | string | `""` | Cookie SESSDATA Bilibili (обязательно) |
+| `bilibili_cookie.sessdata` | string | `""` | Cookie SESSDATA Bilibili (обязательно, API субтитров требует вход в аккаунт) |
 | `bilibili_cookie.bili_jct` | string | `""` | Cookie bili_jct Bilibili |
 | `subtitle_language` | string | `zh` | Предпочитаемый язык субтитров (префикс кода языка); в пределах языка сначала ручные |
 | `view_max_chars` | int | `20000` | Максимум символов за вызов `bili_view`; `0` — без ограничения |
 | `auto_send_txt` | bool | `false` | Если включено, `bili_caption` отправляет txt-файл с субтитрами в чат |
-| `cache_ttl_seconds` | int | `3600` | Время жизни кэша субтитров в секундах; `0` отключает кэш |
-| `cache_max_entries` | int | `64` | Максимум записей в кэше; при превышении удаляется наименее недавно использованная |
 
-## Инструменты
+### Пример конфигурации (`data/config/astrbot_plugin_bilicaption_config.json`)
+
+```json
+{
+  "bilibili_cookie": {
+    "sessdata": "your-SESSDATA",
+    "bili_jct": "your-bili_jct"
+  },
+  "view_max_chars": 20000,
+  "auto_send_txt": false
+}
+```
+
+---
+
+## Инструменты, вызываемые LLM
+
+Модель сама решает, когда их вызывать; достаточно сформулировать задачу обычными словами:
+
+```
+Пользователь: перескажи это видео BV1GJ411x7h7
+бот → bili_view(video=BV1GJ411x7h7)
+
+Пользователь: пришли субтитры этого видео https://b23.tv/4bdIZBf
+бот → bili_caption(video=https://b23.tv/4bdIZBf)
+```
 
 ### bili_view
 
@@ -74,13 +112,10 @@
 | `video` | string | Да | Как выше |
 | `page` | integer | Нет | Номер части с 1 |
 
-## Вопросы и ответы
+Если тело субтитров длиннее 20000 символов, возвращаются только первые 20000 символов с указанием общей длины; txt-файл, отправляемый при `auto_send_txt`, всегда содержит полные субтитры.
 
-**Нужна ли настройка?** Да. API субтитров требует вход в аккаунт; укажите `bilibili_cookie.sessdata`.
+---
 
-**Можно ли прочитать любое видео?** Нет. Если у видео или части нет субтитров, инструмент прямо сообщает об этом.
-
-**Cookie устарел?** Инструмент сообщит, что вход устарел; получите новый SESSDATA, обновите настройки и перезагрузите плагин.
 ## Список изменений
 
 > **[Открыть список изменений →](CHANGELOG.md)**
@@ -97,4 +132,3 @@
 Проект распространяется по лицензии **AGPL-3.0** (унаследована от исходного BiliRead).
 
 [@OMSociety](https://github.com/OMSociety)
-

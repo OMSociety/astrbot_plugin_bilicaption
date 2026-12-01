@@ -2,31 +2,23 @@
 
 <div align="center">
 
-<h1><img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_bilicaption/main/logo.png" width="192" alt="BiliCaption Logo"><br>BiliCaption bilibili 字幕リーダー</h1>
+<h1><img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_bilicaption/main/logo.png" width="192" alt="BiliCaption Logo"><br>BiliCaption Bilibili 字幕抽出</h1>
 
-**bilibili 動画の字幕読み取りアシスタント** —— 動画の理解と要約 · 字幕原文の取得 · 多様なリンク形式 · 長い字幕のページ送り · 結果キャッシュ
+**bilibili 動画の字幕抽出アシスタント** —— 動画の理解と要約 · 字幕原文の取得 · 多様なリンク形式 · 長い字幕のページ送り
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_bilicaption?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_bilicaption)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues)
 
+[クイックスタート](#クイックスタート) • [設定項目](#設定項目) • [LLM 呼び出しツール](#llm-呼び出しツール) • [更新履歴](CHANGELOG.md)
+
 </div>
 
-> 本プロジェクトは AI が作成 · ソースコードは [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) をベースに二次開発
+> ソースコードは [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) をベースに二次開発
 
 ---
-
-## 特長
-
-| 特長 | 説明 |
-|---|---|
-| **動画を理解する `bili_view`** | 字幕を読み取り、ボットが動画を理解・要約・評価できるようにします。既定は 1 回 20000 文字で、長い場合は先頭と末尾を残し、残りは `offset` で読み進められます |
-| **字幕原文 `bili_caption`** | 長さ無制限で字幕全文を返します。字幕を txt ファイルにしてチャットへ送ることもできます |
-| **多様なリンク形式** | BV 番号 / av 番号 / 完全なリンク / b23.tv・bili2233.cn 短縮リンク / 共有テキスト全体。`?p=N` でパートを自動判別します |
-| **結果キャッシュ** | 2 つのツールで共有し、既定は 1 時間・64 件。ページ送りで再リクエストしません |
-| **明確な失敗理由** | 動画なし、字幕なし、ログイン失効、リスク制御、ネットワークタイムアウトを個別に通知します |
 
 ## ツールの使い分け
 
@@ -35,27 +27,73 @@
 | 動画の理解・要約・評価、内容に関する質問への回答 | `bili_view` |
 | 字幕テキストそのもの、または字幕の txt ファイル | `bili_caption` |
 
+字幕を取得できるかどうかは、動画に字幕が付いているかと、アカウントの権限によります。
+
 ---
 
 ## クイックスタート
 
-1. インストール：AstrBot WebUI → プラグインマーケット → `bilicaption` を検索。依存関係（bilibili-api-python 17.x / aiohttp / aiofiles）は `requirements.txt` から自動で入ります。
-2. Cookie の設定（必須）：Bilibili の字幕 API にはログイン状態が必要です。`bilibili_cookie` グループに `sessdata`（[bilibili.com](https://www.bilibili.com) にログイン → F12 → Application → Cookies → `SESSDATA` の値をコピー）を入力し、必要なら `bili_jct` も入力します。
-3. WebUI でプラグインを再読み込みし、チャットに Bilibili のリンクを送ります。
+### ステップ 1：インストール
+
+AstrBot 4.30.0 以降が必要です。
+
+AstrBot WebUI → プラグインマーケット → `bilicaption` を検索
+
+> **ヒント**：インストール時に `requirements.txt` から依存関係（bilibili-api-python 17.x / aiohttp / aiofiles）が自動で入ります。手動での導入は不要です。
+
+### ステップ 2：Bilibili の Cookie を設定（必須）
+
+> **ヒント**：Bilibili の字幕 API にはログイン状態が必要で、**Cookie を設定しないと字幕は取得できません**（AI 字幕は未ログインユーザーには非公開です）。先に設定してから使ってください。認証エラーが通知されたら、Cookie をコピーし直して設定に保存し、プラグインを再読み込みすれば解消します。
+
+プラグイン設定の `bilibili_cookie` グループに入力します：
+
+| 項目 | 取得方法 |
+|:----|:----|
+| `sessdata` | [bilibili.com](https://www.bilibili.com) にログイン → F12 → Application → Cookies → `SESSDATA` の値をコピー |
+| `bili_jct` | 同じ場所で `bili_jct` の値をコピー（空でも可） |
+
+### ステップ 3：再読み込みで反映
+
+設定後、WebUI でプラグインを再読み込み（または AstrBot を再起動）し、チャットに Bilibili のリンクを送って試します。
+
+---
 
 ## 設定項目
 
 | 項目 | 型 | 既定値 | 説明 |
 |:------|:-----|:-------|:-----|
-| `bilibili_cookie.sessdata` | string | `""` | Bilibili の SESSDATA Cookie（必須） |
+| `bilibili_cookie.sessdata` | string | `""` | Bilibili の SESSDATA Cookie（必須、字幕 API にはログイン状態が必要） |
 | `bilibili_cookie.bili_jct` | string | `""` | Bilibili の bili_jct Cookie |
 | `subtitle_language` | string | `zh` | 優先する字幕言語（言語コード接頭辞）。同じ言語では手動字幕を優先します |
 | `view_max_chars` | int | `20000` | `bili_view` が 1 回に返す最大文字数。`0` で無制限 |
 | `auto_send_txt` | bool | `false` | 有効にすると `bili_caption` が字幕の txt ファイルをチャットへ送信します |
-| `cache_ttl_seconds` | int | `3600` | 字幕キャッシュの有効期間（秒）。`0` でキャッシュ無効 |
-| `cache_max_entries` | int | `64` | キャッシュの最大件数。超過時は最も長く使われていない項目を破棄します |
 
-## ツール
+### 設定例（`data/config/astrbot_plugin_bilicaption_config.json`）
+
+```json
+{
+  "bilibili_cookie": {
+    "sessdata": "あなたのSESSDATA",
+    "bili_jct": "あなたのbili_jct"
+  },
+  "view_max_chars": 20000,
+  "auto_send_txt": false
+}
+```
+
+---
+
+## LLM 呼び出しツール
+
+呼び出すかどうかはモデルが判断します。自然言語で要望を伝えるだけで構いません：
+
+```
+ユーザー: この動画 BV1GJ411x7h7 を要約して
+bot → bili_view(video=BV1GJ411x7h7)
+
+ユーザー: この動画の字幕を送って https://b23.tv/4bdIZBf
+bot → bili_caption(video=https://b23.tv/4bdIZBf)
+```
 
 ### bili_view
 
@@ -74,13 +112,10 @@
 | `video` | string | はい | 上と同じ |
 | `page` | integer | いいえ | 1 から始まるパート番号 |
 
-## よくある質問
+字幕本文が 20000 文字を超える場合、先頭 20000 文字のみを返し、総文字数を明示します。`auto_send_txt` が送る txt ファイルは常に字幕全文です。
 
-**設定は必要ですか？** はい。字幕 API にはログイン状態が必要なので、`bilibili_cookie.sessdata` を設定してください。
+---
 
-**すべての動画を読めますか？** いいえ。動画またはそのパートに字幕がない場合、ツールは「字幕なし」と明示して返します。
-
-**Cookie が失効したら？** ログイン失効が通知されます。新しい SESSDATA を取得して設定を更新し、プラグインを再読み込みしてください。
 ## 更新履歴
 
 > **[更新履歴を見る →](CHANGELOG.md)**
@@ -97,4 +132,3 @@
 本プロジェクトは **AGPL-3.0** で公開されています（フォーク元の BiliRead を継承）。
 
 [@OMSociety](https://github.com/OMSociety)
-

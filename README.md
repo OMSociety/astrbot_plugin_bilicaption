@@ -2,33 +2,21 @@
 
 <div align="center">
 
-<h1><img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_bilicaption/main/logo.png" width="192" alt="BiliCaption Logo"><br>BiliCaption B站视频字幕解读</h1>
+<h1><img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_bilicaption/main/logo.png" width="192" alt="BiliCaption Logo"><br>BiliCaption B站字幕提取</h1>
 
-**B 站视频字幕读取助手** —— 理解与总结视频 · 字幕原文提取 · 多种链接格式 · 长字幕翻页 · 结果缓存
+**B 站字幕提取助手** —— 理解与总结视频 · 字幕原文提取 · 多种链接格式 · 长字幕翻页
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_bilicaption?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_bilicaption)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues)
 
-[核心特性](#核心特性) • [功能概览](#功能概览) • [快速开始](#快速开始) • [配置项说明](#配置项说明) • [LLM 可调用工具](#llm-可调用工具) • [常见问题](#常见问题) • [更新日志](CHANGELOG.md)
+[快速开始](#快速开始) • [配置项说明](#配置项说明) • [LLM 可调用工具](#llm-可调用工具) • [更新日志](CHANGELOG.md)
 
 </div>
 
-> 本项目由 AI 编写 · 源码基于 [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) 二次开发
-
----
-
-## 核心特性
-
-| 特性 | 说明 |
-|------|------|
-| **理解视频 `bili_view`** | 读取字幕供 bot 理解、总结、评价视频；默认单次 20000 字，超长时保留开头与结尾并可用 `offset` 翻页 |
-| **字幕原文 `bili_caption`** | 返回完整字幕，不限长度；可选把字幕保存为 txt 文件发到聊天 |
-| **多种链接格式** | BV 号 / av 号 / 完整链接 / b23.tv 与 bili2233.cn 短链 / 整段分享文本，`?p=N` 自动识别分 P |
-| **结果缓存** | 两个工具共用，默认 1 小时、64 条，翻页不重复请求 |
-| **明确的失败原因** | 视频不存在、没有字幕、登录失效、风控、网络超时等分别给出具体提示 |
+> 源码基于 [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) 二次开发
 
 ---
 
@@ -39,10 +27,15 @@
 | 理解、总结、评价视频，或回答关于视频内容的问题 | `bili_view` |
 | 字幕文本本身，或字幕 txt 文件 | `bili_caption` |
 
+字幕是否可取，取决于视频是否自带字幕与账号权限。
+
 ---
+
 ## 快速开始
 
 ### 第一步：安装
+
+需要 AstrBot 4.30.0 或更高版本。
 
 AstrBot WebUI → 插件市场 → 搜索 `bilicaption`
 
@@ -50,7 +43,7 @@ AstrBot WebUI → 插件市场 → 搜索 `bilicaption`
 
 ### 第二步：配置 B 站 Cookie（必需）
 
-> **提示**：B 站字幕接口需要登录态，**不配置 Cookie 无法获取字幕**（AI 字幕对匿名用户隐藏）。请先配置再使用。
+> **提示**：B 站字幕接口需要登录态，**不配置 Cookie 无法获取字幕**（AI 字幕对匿名用户隐藏）。请先配置再使用。出现鉴权失败提示时，重新复制 Cookie 填入配置并重载插件即可。
 
 在插件配置的 `bilibili_cookie` 分组中填写：
 
@@ -74,8 +67,6 @@ AstrBot WebUI → 插件市场 → 搜索 `bilicaption`
 | `subtitle_language` | string | `zh` | 优先选用的字幕语言（语言代码前缀）；同语言内优先人工字幕 |
 | `view_max_chars` | int | `20000` | `bili_view` 单次返回的字幕最大字符数，`0` 表示不限制 |
 | `auto_send_txt` | bool | `false` | 开启后 `bili_caption` 自动发送字幕 txt 文件到聊天 |
-| `cache_ttl_seconds` | int | `3600` | 字幕缓存有效期（秒），`0` 关闭缓存 |
-| `cache_max_entries` | int | `64` | 缓存最大条数，超出淘汰最久未使用的条目 |
 
 ### 配置示例（`data/config/astrbot_plugin_bilicaption_config.json`）
 
@@ -86,9 +77,7 @@ AstrBot WebUI → 插件市场 → 搜索 `bilicaption`
     "bili_jct": "你的bili_jct"
   },
   "view_max_chars": 20000,
-  "auto_send_txt": false,
-  "cache_ttl_seconds": 3600,
-  "cache_max_entries": 64
+  "auto_send_txt": false
 }
 ```
 
@@ -123,25 +112,10 @@ bot → bili_caption(video=https://b23.tv/4bdIZBf)
 | `video` | string | 是 | 同上 |
 | `page` | integer | 否 | 分 P 号，从 1 开始 |
 
+字幕正文超过 20000 字符时，只返回开头 20000 字符并标注总长；`auto_send_txt` 发送的 txt 文件始终是完整字幕。
+
 ---
 
-## 常见问题
-
-### Q1：需要配置吗？
-
-需要。B 站字幕接口要求登录态，请配置 `bilibili_cookie.sessdata`（获取方式见[快速开始](#快速开始)）。
-
-### Q2：所有视频都能获取字幕吗？
-
-不是。该视频或该分 P 没有字幕时，工具会明确返回「没有字幕」。
-
-### Q3：Cookie 失效怎么办？
-
-工具会提示登录状态已失效，重新获取 SESSDATA 填入配置并重载插件即可。
-
-### Q4：跟 BiliRead 有什么区别？
-
-BiliRead 调用第三方 LLM 总结字幕；本插件直接返回字幕，由当前对话的 bot 自己理解或总结。
 ## 更新日志
 
 > **[查看更新日志 →](CHANGELOG.md)**

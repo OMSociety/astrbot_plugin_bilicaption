@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "display_name": "Bilibili 字幕リーダー",
+    "display_name": "Bilibili 字幕抽出",
     "desc": "bili_view と bili_caption は BV 番号、av 番号、動画リンク、短縮リンクから Bilibili 動画の字幕を読み取り、ボットが動画内容を理解したり字幕原文を取得したりできるようにします"
   },
   "config": {
@@ -25,14 +25,6 @@
     "auto_send_txt": {
       "description": "bili_caption が字幕を txt ファイルとして自動的にチャットへ送信するか",
       "hint": "有効にすると bili_caption の呼び出しごとに txt ファイルを送信します"
-    },
-    "cache_ttl_seconds": {
-      "description": "字幕キャッシュの有効期間（秒）。0 でキャッシュ無効",
-      "hint": "有効期間内に同じ動画を再度読み取るとキャッシュが使われます"
-    },
-    "cache_max_entries": {
-      "description": "字幕キャッシュの最大件数",
-      "hint": "超過時は最も長く使われていない項目を破棄します"
     }
   }
 }
