@@ -5,7 +5,7 @@ short_desc: 读取 B 站视频字幕，供 bot 理解视频或提取字幕原文
 version: 1.3.0
 author: OMSociety
 repo: https://github.com/OMSociety/astrbot_plugin_bilicaption
-category: media
+category: 三方集成
 astrbot_version: ">=4.30.0"
 links:
   issues: https://github.com/OMSociety/astrbot_plugin_bilicaption/issues
