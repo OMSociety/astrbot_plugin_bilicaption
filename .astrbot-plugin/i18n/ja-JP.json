@@ -25,6 +25,14 @@
     "auto_send_txt": {
       "description": "bili_caption が字幕を txt ファイルとして自動的にチャットへ送信するか",
       "hint": "有効にすると bili_caption の呼び出しごとに txt ファイルを送信します"
+    },
+    "auto_forward_enabled": {
+      "description": "グループチャットで Bilibili 動画の要約と字幕ファイルを自動転送するか",
+      "hint": "有効にすると Bilibili のリンク・短縮リンク・BV番号・av番号を自動処理します。個人チャットは対象外です"
+    },
+    "auto_forward_whitelist": {
+      "description": "自動転送するグループのホワイトリスト。空の場合はすべてのグループが対象",
+      "hint": "グループIDまたは aiocqhttp:GroupMessage:123456 のような完全な unified_msg_origin を1項目ずつ入力します"
     }
   }
 }

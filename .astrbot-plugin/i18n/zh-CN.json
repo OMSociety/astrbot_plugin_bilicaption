@@ -25,6 +25,14 @@
     "auto_send_txt": {
       "description": "bili_caption 是否自动将字幕保存为txt文件并发送到聊天中",
       "hint": "开启后每次调用 bili_caption 都会发送txt文件"
+    },
+    "auto_forward_enabled": {
+      "description": "是否在群聊中自动转发 B 站视频省流摘要与字幕文件",
+      "hint": "开启后检测到 B 站视频链接、短链、BV号或av号时自动处理；私聊不触发"
+    },
+    "auto_forward_whitelist": {
+      "description": "自动省流的群白名单，留空表示所有群",
+      "hint": "可填群号或完整 unified_msg_origin（如 aiocqhttp:GroupMessage:123456），每项一个字符串"
     }
   }
 }

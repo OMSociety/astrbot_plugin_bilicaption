@@ -67,6 +67,8 @@ Reload the plugin in the WebUI (or restart AstrBot), then send a Bilibili link i
 | `subtitle_language` | string | `zh` | Preferred subtitle language (language code prefix); manual subtitles come first within a language |
 | `view_max_chars` | int | `20000` | Maximum characters `bili_view` returns per call; `0` means no limit |
 | `auto_send_txt` | bool | `false` | When enabled, `bili_caption` sends a subtitle txt file to the chat |
+| `auto_forward_enabled` | bool | `false` | Automatically forward a Bilibili video summary and complete subtitle txt in group chats; private chats are ignored |
+| `auto_forward_whitelist` | list[string] | `[]` | Group whitelist for automatic forwarding; empty means all groups. Entries may be group IDs or full `unified_msg_origin` values |
 
 ### Example configuration (`data/config/astrbot_plugin_bilicaption_config.json`)
 
@@ -77,7 +79,9 @@ Reload the plugin in the WebUI (or restart AstrBot), then send a Bilibili link i
     "bili_jct": "your-bili_jct"
   },
   "view_max_chars": 20000,
-  "auto_send_txt": false
+  "auto_send_txt": false,
+  "auto_forward_enabled": false,
+  "auto_forward_whitelist": []
 }
 ```
 

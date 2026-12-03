@@ -10,6 +10,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [未发布]
+
+### 新增
+
+- 群聊自动省流转发：识别 B 站链接、短链、BV/av 号、分享文本与 QQ 小程序卡片，发送视频信息、人格化省流摘要和完整字幕 txt。
+- 自动解析开关与会话白名单；支持后台并发、10 分钟去重、重载宽限期和临时追问上下文。
+- 包含链接的消息阻止普通 LLM 重复回复；@Bot 的明确问题会在转发完成后结合字幕继续回答。
+
+### 修复
+
+- 无字幕视频在未 @Bot 时静默忽略，@Bot 时回复具体原因。
+- 字幕文件改为 UTF-8 带 BOM，避免 Windows/QQ 下载后乱码；延迟清理文件，确保适配器完成下载。
+- 省流与追问回答沿用当前会话人格，并对字幕内容增加防注入约束。
+
 ## [1.3.0] - 2026-12-02
 
 ### 变更

@@ -67,6 +67,8 @@ AstrBot WebUI → 插件市场 → 搜索 `bilicaption`
 | `subtitle_language` | string | `zh` | 优先选用的字幕语言（语言代码前缀）；同语言内优先人工字幕 |
 | `view_max_chars` | int | `20000` | `bili_view` 单次返回的字幕最大字符数，`0` 表示不限制 |
 | `auto_send_txt` | bool | `false` | 开启后 `bili_caption` 自动发送字幕 txt 文件到聊天 |
+| `auto_forward_enabled` | bool | `false` | 开启后在群聊中自动转发 B 站视频的省流摘要与完整字幕 txt；私聊不触发 |
+| `auto_forward_whitelist` | list[string] | `[]` | 自动省流群白名单，留空表示所有群；可填群号或完整 `unified_msg_origin` |
 
 ### 配置示例（`data/config/astrbot_plugin_bilicaption_config.json`）
 
@@ -77,9 +79,31 @@ AstrBot WebUI → 插件市场 → 搜索 `bilicaption`
     "bili_jct": "你的bili_jct"
   },
   "view_max_chars": 20000,
-  "auto_send_txt": false
+  "auto_send_txt": false,
+  "auto_forward_enabled": false,
+  "auto_forward_whitelist": []
 }
 ```
+
+### 自动省流转发行为
+
+开启 `auto_forward_enabled` 后，插件会在群聊中识别 B 站完整链接、短链、BV 号、av 号、分享文本以及 QQ 小程序卡片中的链接，并自动发送合并转发：
+
+1. 视频标题与链接；
+2. 沿用当前会话人格生成的省流摘要；
+3. 完整字幕 txt 文件（UTF-8 带 BOM，Windows 打开不乱码）。
+
+为避免重复回复，包含 B 站候选的消息会停止继续进入普通 LLM 回复流程：
+
+- 单纯分享链接、@Bot 发送“提取字幕/省流/解析/总结”等简单指令：只转发，不额外回复。
+- @Bot 或唤醒 Bot 后提出明确问题（如“具体讲解视频中的某个概念”）：先完成转发，再结合字幕回答。
+- 未 @Bot 的追问：只转发，不额外回答。
+- 视频没有字幕：未 @Bot 时静默忽略；@Bot 时回复失败原因。
+- 同一群同一视频 10 分钟内不重复转发；重复链接带明确问题时只回答、不重复转发。
+
+自动转发后，插件会在该会话保留 30 分钟的临时追问上下文：普通后续消息注入摘要，用户追问视频细节时注入字幕。临时内容不会写入会话历史，最多保留 32 个会话。
+
+> Docker 部署时，AstrBot 与 QQ 适配器可能不在同一文件系统。若字幕文件发送失败，请把 AstrBot 的 `callback_api_base` 配置为 QQ 适配器可访问的地址，例如同一 Docker 网络下的 `http://astrbot:6185`。
 
 ---
 

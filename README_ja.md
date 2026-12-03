@@ -67,6 +67,8 @@ AstrBot WebUI → プラグインマーケット → `bilicaption` を検索
 | `subtitle_language` | string | `zh` | 優先する字幕言語（言語コード接頭辞）。同じ言語では手動字幕を優先します |
 | `view_max_chars` | int | `20000` | `bili_view` が 1 回に返す最大文字数。`0` で無制限 |
 | `auto_send_txt` | bool | `false` | 有効にすると `bili_caption` が字幕の txt ファイルをチャットへ送信します |
+| `auto_forward_enabled` | bool | `false` | グループチャットで Bilibili 動画の省流要約と完全な字幕 txt を自動転送します。個人チャットは対象外です |
+| `auto_forward_whitelist` | list[string] | `[]` | 自動転送するグループのホワイトリスト。空の場合はすべてのグループが対象。グループIDまたは完全な `unified_msg_origin` を指定できます |
 
 ### 設定例（`data/config/astrbot_plugin_bilicaption_config.json`）
 
@@ -77,7 +79,9 @@ AstrBot WebUI → プラグインマーケット → `bilicaption` を検索
     "bili_jct": "あなたのbili_jct"
   },
   "view_max_chars": 20000,
-  "auto_send_txt": false
+  "auto_send_txt": false,
+  "auto_forward_enabled": false,
+  "auto_forward_whitelist": []
 }
 ```
 

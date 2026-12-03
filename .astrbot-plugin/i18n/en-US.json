@@ -25,6 +25,14 @@
     "auto_send_txt": {
       "description": "Whether bili_caption automatically saves subtitles as a txt file and sends it to the chat",
       "hint": "When enabled, every bili_caption call sends a txt file"
+    },
+    "auto_forward_enabled": {
+      "description": "Automatically forward Bilibili video summaries and subtitle files in group chats",
+      "hint": "When enabled, Bilibili links, short links, BV IDs and av numbers are processed automatically; private chats are ignored"
+    },
+    "auto_forward_whitelist": {
+      "description": "Group whitelist for automatic forwarding; empty means all groups",
+      "hint": "Enter a group ID or a full unified_msg_origin such as aiocqhttp:GroupMessage:123456, one string per item"
     }
   }
 }

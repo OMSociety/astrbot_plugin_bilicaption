@@ -67,6 +67,8 @@ WebUI AstrBot → Магазин плагинов → поиск `bilicaption`
 | `subtitle_language` | string | `zh` | Предпочитаемый язык субтитров (префикс кода языка); в пределах языка сначала ручные |
 | `view_max_chars` | int | `20000` | Максимум символов за вызов `bili_view`; `0` — без ограничения |
 | `auto_send_txt` | bool | `false` | Если включено, `bili_caption` отправляет txt-файл с субтитрами в чат |
+| `auto_forward_enabled` | bool | `false` | Автоматически отправлять краткий пересказ и полный txt-файл субтитров видео Bilibili в групповые чаты; личные чаты не затрагиваются |
+| `auto_forward_whitelist` | list[string] | `[]` | Белый список групп для автоматической отправки; пустой список означает все группы. Можно указать ID группы или полный `unified_msg_origin` |
 
 ### Пример конфигурации (`data/config/astrbot_plugin_bilicaption_config.json`)
 
@@ -77,7 +79,9 @@ WebUI AstrBot → Магазин плагинов → поиск `bilicaption`
     "bili_jct": "your-bili_jct"
   },
   "view_max_chars": 20000,
-  "auto_send_txt": false
+  "auto_send_txt": false,
+  "auto_forward_enabled": false,
+  "auto_forward_whitelist": []
 }
 ```
 
