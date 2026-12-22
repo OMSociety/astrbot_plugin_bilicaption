@@ -16,8 +16,6 @@
 
 </div>
 
-> Исходный код основан на [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread)
-
 ---
 
 ## Какой инструмент
@@ -120,15 +118,10 @@ WebUI AstrBot → Магазин плагинов → поиск `bilicaption`
 
 > **[Открыть список изменений →](CHANGELOG.md)**
 
-## Поддержка и благодарности
+## Поддержка
 
 Если плагин оказался полезен, поставьте ему Star. Вопросы и предложения создавайте [Issue](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues) или отправляйте [Pull Request](https://github.com/OMSociety/astrbot_plugin_bilicaption/pulls).
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) фреймворк чат-ботов с открытым исходным кодом
-- [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) исходный плагин (AGPL-3.0)
+## Лицензия и благодарности
 
-## Лицензия и автор
-
-Проект распространяется по лицензии **AGPL-3.0** (унаследована от исходного BiliRead).
-
-[@OMSociety](https://github.com/OMSociety)
+Проект поддерживается [OMSociety](https://github.com/OMSociety) и распространяется по лицензии [AGPL-3.0](LICENSE). Материалы третьих лиц распространяются на условиях соответствующих лицензий. См. [источники и благодарности](NOTICE.md).

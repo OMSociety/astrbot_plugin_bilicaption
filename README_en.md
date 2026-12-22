@@ -16,8 +16,6 @@
 
 </div>
 
-> This project is a fork of [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread)
-
 ---
 
 ## Which tool
@@ -120,15 +118,10 @@ When the subtitle body exceeds 20000 characters, only the first 20000 characters
 
 > **[View changelog →](CHANGELOG.md)**
 
-## Support & Acknowledgements
+## Support
 
 If this plugin helps you, please consider giving it a Star. For issues and suggestions, open an [Issue](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues) or a [Pull Request](https://github.com/OMSociety/astrbot_plugin_bilicaption/pulls).
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) open-source chatbot framework
-- [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) upstream plugin (AGPL-3.0)
+## License and acknowledgments
 
-## License & Author
-
-This project is licensed under **AGPL-3.0** (inherited from the upstream BiliRead).
-
-[@OMSociety](https://github.com/OMSociety)
+[OMSociety](https://github.com/OMSociety) maintains this project under the [AGPL-3.0](LICENSE) license. Third-party materials remain under their respective licenses. See [Sources and acknowledgments](NOTICE.md).

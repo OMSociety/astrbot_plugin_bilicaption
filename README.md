@@ -16,8 +16,6 @@
 
 </div>
 
-> 源码基于 [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) 二次开发
-
 ---
 
 ## 两个工具的分工
@@ -120,16 +118,10 @@ bot → bili_caption(video=https://b23.tv/4bdIZBf)
 
 > **[查看更新日志 →](CHANGELOG.md)**
 
-## 支持与致谢
+## 支持
 
 如果这个插件对你有帮助，欢迎点亮 Star，有问题和建议请提交 [Issue](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues) 或 [Pull Request](https://github.com/OMSociety/astrbot_plugin_bilicaption/pulls)。
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) 开源聊天机器人框架
-- [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) 上游插件（AGPL-3.0）
+## 许可证与致谢
 
-## 许可证与作者
-
-本项目采用 **AGPL-3.0** 开源协议（继承上游 BiliRead）。
-
-[@OMSociety](https://github.com/OMSociety)
-
+本项目由 [OMSociety](https://github.com/OMSociety) 维护，采用 [AGPL-3.0](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。

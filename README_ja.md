@@ -16,8 +16,6 @@
 
 </div>
 
-> ソースコードは [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) をベースに二次開発
-
 ---
 
 ## ツールの使い分け
@@ -120,15 +118,10 @@ bot → bili_caption(video=https://b23.tv/4bdIZBf)
 
 > **[更新履歴を見る →](CHANGELOG.md)**
 
-## 応援と謝辞
+## サポート
 
 このプラグインが役に立ったら、Star をぜひお願いします。問題や提案があれば [Issue](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues) または [Pull Request](https://github.com/OMSociety/astrbot_plugin_bilicaption/pulls) を提出してください。
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) オープンソースのチャットボットフレームワーク
-- [SodaCodeSave/astrbot_plugin_biliread](https://github.com/SodaCodeSave/astrbot_plugin_biliread) フォーク元プラグイン（AGPL-3.0）
+## ライセンスと謝辞
 
-## ライセンスと作者
-
-本プロジェクトは **AGPL-3.0** で公開されています（フォーク元の BiliRead を継承）。
-
-[@OMSociety](https://github.com/OMSociety)
+本プロジェクトは [OMSociety](https://github.com/OMSociety) が保守し、[AGPL-3.0](LICENSE) ライセンスで公開しています。第三者の著作物にはそれぞれのライセンスが適用されます。詳しくは[出典と謝辞](NOTICE.md)をご覧ください。
