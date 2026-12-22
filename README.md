@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_bilicaption?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_bilicaption)
 [![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
-[![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT--NA-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_bilicaption)](https://github.com/OMSociety/astrbot_plugin_bilicaption/issues)
 
@@ -124,4 +124,4 @@ bot → bili_caption(video=https://b23.tv/4bdIZBf)
 
 ## 许可证与致谢
 
-本项目由 [OMSociety](https://github.com/OMSociety) 维护，采用 [AGPL-3.0](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。
+本项目由 [OMSociety](https://github.com/OMSociety) 维护，采用 [MIT-NA](LICENSE) 许可。第三方内容按各自许可使用。详见[来源与致谢](NOTICE.md)。
