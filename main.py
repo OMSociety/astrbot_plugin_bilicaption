@@ -5,7 +5,7 @@ import aiofiles
 from astrbot.api import AstrBotConfig, FunctionTool, logger
 from astrbot.api.agents import AstrAgentContext, ContextWrapper
 from astrbot.api.event import MessageChain
-from astrbot.api.message_components import File as FileComponent, Plain
+from astrbot.api.message_components import File as FileComponent
 from astrbot.api.star import Context, Star
 from bilibili_api import Credential
 from pydantic import ConfigDict, Field
@@ -63,7 +63,7 @@ class BiliViewTool(_BiliToolBase):
         "读取哔哩哔哩视频的字幕，用于理解、总结、评价或回答关于视频内容的问题。"
         "支持 BV 号、av 号、完整视频链接、b23.tv / bili2233.cn 短链以及分享文本。"
         "字幕过长时只返回开头与结尾，并在结果里给出 offset，用它继续读取中间部分。"
-        "如果用户要的是字幕文本或字幕文件本身，请改用 bili_caption。"
+        "需要字幕原文时请用 bili_caption。"
     )
     parameters: dict = Field(
         default_factory=lambda: {
@@ -100,11 +100,7 @@ class BiliViewTool(_BiliToolBase):
 @dataclass(config=ConfigDict(arbitrary_types_allowed=True))
 class BiliCaptionTool(_BiliToolBase):
     name: str = "bili_caption"
-    description: str = (
-        "获取哔哩哔哩视频的字幕原文。"
-        "当用户要字幕文本或字幕文件时使用；"
-        "如果用户想让你理解、总结、评价或回答视频内容，请改用 bili_view。"
-    )
+    description: str = "获取哔哩哔哩视频的字幕原文，以纯文本形式返回。"
     parameters: dict = Field(
         default_factory=lambda: {
             "type": "object",
@@ -114,38 +110,32 @@ class BiliCaptionTool(_BiliToolBase):
     )
     auto_send_txt: bool = False
 
+    def __post_init__(self) -> None:
+        if self.auto_send_txt:
+            self.description += "同时向当前会话发送完整的 TXT 字幕文件。"
+        self.description += "理解、总结或评价视频内容请用 bili_view。"
+
     async def _send_txt_file(
         self,
         context: ContextWrapper[AstrAgentContext],
         title: str,
         content: str,
-    ) -> None:
-        """将字幕保存为 txt 文件并发送到当前会话。"""
-        safe_title = _sanitize_filename(title)
-        filepath = os.path.join(
-            tempfile.gettempdir(), f"{safe_title}_{os.getpid()}.txt"
-        )
+    ) -> bool:
+        """仅确认 AstrBot 已将文件交给平台处理，不代表对方已收到。"""
+        filename = f"{_sanitize_filename(title)}.txt"
         try:
-            async with aiofiles.open(filepath, "w", encoding="utf-8") as f:
-                await f.write(f"标题: {title}\n{'=' * 40}\n\n{content}")
-            agent_ctx = context.context
-            await agent_ctx.context.send_message(
-                agent_ctx.event.unified_msg_origin,
-                MessageChain(
-                    [
-                        FileComponent(name=f"{safe_title}.txt", file=filepath),
-                        Plain(text=f"已发送视频《{title}》的字幕文件"),
-                    ]
-                ),
-            )
-        except Exception as e:  # noqa: BLE001 - 发送失败只记日志，字幕仍返回给 LLM
-            logger.error(f"发送字幕文件失败: {e}")
-        finally:
-            # 适配器在 send_message 内同步读取文件，返回后删除以免临时目录堆积
-            try:
-                os.remove(filepath)
-            except OSError:
-                pass
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+                filepath = os.path.join(folder, filename)
+                async with aiofiles.open(filepath, "w", encoding="utf-8") as f:
+                    await f.write(f"标题: {title}\n{'=' * 40}\n\n{content}")
+                agent_ctx = context.context
+                return await agent_ctx.context.send_message(
+                    agent_ctx.event.unified_msg_origin,
+                    MessageChain([FileComponent(name=filename, file=filepath)]),
+                )
+        except Exception as e:  # noqa: BLE001 - 发送失败时仍返回字幕正文
+            logger.error(f"发送字幕文件失败: {type(e).__name__}")
+            return False
 
     async def call(self, context: ContextWrapper[AstrAgentContext], **kwargs) -> str:
         try:
@@ -159,15 +149,19 @@ class BiliCaptionTool(_BiliToolBase):
             )
         except SubtitleFetchError as e:
             return str(e)
+        header = f"[字幕] {result.title}"
         if self.auto_send_txt:
-            await self._send_txt_file(context, result.title, result.text)
+            sent = await self._send_txt_file(context, result.title, result.text)
+            header += (
+                "\nTXT 字幕文件已提交发送。" if sent else "\nTXT 字幕文件发送失败。"
+            )
         text = result.text
         if len(text) > _CAPTION_MAX_CHARS:
             text = (
                 f"{text[:_CAPTION_MAX_CHARS]}\n\n"
                 f"（字幕共 {len(result.text)} 字符，已截断）"
             )
-        return f"[字幕] {result.title}\n\n{text}"
+        return f"{header}\n\n{text}"
 
 
 class BiliCaption(Star):

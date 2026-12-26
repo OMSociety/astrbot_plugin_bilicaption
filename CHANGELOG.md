@@ -10,6 +10,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-26
+
+### 修复
+
+- 如果 AI 字幕地址中的视频或分 P 编号不符，或当前分 P 结束 5 秒后仍有字幕，插件会重新获取字幕轨，最多重试 3 次。未通过校验的字幕不会返回或缓存。
+- 关闭 `auto_send_txt` 时，工具只提供字幕文本，不再向模型描述文件发送功能。开启时，`bili_caption` 区分文件已提交发送与发送失败，失败时仍返回字幕正文。
+
+### Fixed
+
+- If an AI subtitle URL identifies a different video or part, or a cue ends more than 5 seconds after the part ends, the plugin requests fresh tracks up to 3 more times. It never returns or caches a rejected track.
+- With `auto_send_txt` off, the tools return text without advertising file delivery to the model. With it on, `bili_caption` reports whether the file was submitted for sending and still returns the subtitle text if sending fails.
+
 ## [1.3.0] - 2026-12-02
 
 ### 变更
@@ -116,4 +128,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - 依赖 `bilibili-api-python` 锁定上限版本 `<18`，避免上游大版本破坏性变更导致插件静默失效。
 - 移除永不生效的防御分支与空生命周期钩子，两个字幕工具合并为公共基类实现（行为不变）。
-
